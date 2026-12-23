@@ -218,7 +218,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
         log: (m) => logger.debug(m),
       })
     : null;
-  if (runtime && !allowRemote) runtime.start(opts.autoRun !== false);
+  if (runtime) runtime.start(opts.autoRun !== false);
 
   /* ------------------------------- API routes ------------------------------ */
 
@@ -401,7 +401,6 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
       return;
     }
     if (runtime && (pathname === '/api/office' || pathname.startsWith('/api/office/'))) {
-      if (allowRemote) return sendError(res, 403, 'forbidden');
       // GET /api/office informa o token (mesma origem, sem CORS); o resto exige o token.
       const isInfo = pathname === '/api/office' && req.method === 'GET';
       if (!isInfo) {
@@ -410,7 +409,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
         if (!tokensEqual(provided, chatToken)) return sendError(res, 403, 'forbidden');
         if (!chatLimiter.take()) return sendError(res, 429, 'rate_limited', { 'Retry-After': String(chatLimiter.retryAfterSeconds()) });
       }
-      await handleOffice(req, res, pathname, { runtime, dataDir: opts.dataDir as string, json: (r, st, b) => sendJson(r, st, b) });
+      await handleOffice(req, res, pathname, { runtime, dataDir: opts.dataDir as string, token: chatToken, json: (r, st, b) => sendJson(r, st, b) });
       return;
     }
     const chatMatch = /^\/api\/chat\/([^/]+)$/.exec(pathname);

@@ -1,5 +1,6 @@
 /**
- * Rotas /api/office/*: tudo protegido pelo mesmo token de chat (so esta maquina).
+ * Rotas /api/office/*: tudo protegido pelo mesmo token de chat (entregue a propria
+ * pagina, mesma origem, no GET /api/office).
  *
  *   GET  /api/office                    estado: provedor configurado? agentes, contagem do quadro
  *   POST /api/office/config             salva provedor/chave/modelo  {provider, apiKey, model?, baseUrl?}
@@ -19,6 +20,8 @@ import type { BoardItem } from './tools.ts';
 export interface OfficeRouteDeps {
   runtime: AgentRuntime;
   dataDir: string;
+  /** Token da sessao: vai no GET /api/office para a pagina (mesma origem) usar nas chamadas seguintes. */
+  token?: string;
   json: (res: ServerResponse, status: number, body: unknown) => void;
 }
 
@@ -49,6 +52,7 @@ export async function handleOffice(req: IncomingMessage, res: ServerResponse, pa
   if (pathname === '/api/office' && method === 'GET') {
     const board = runtime.board.list();
     json(res, 200, {
+      ...(deps.token ? { token: deps.token } : {}),
       ai: publicInfo(dataDir),
       agents: runtime.status(),
       board: {

@@ -40,6 +40,14 @@ async function token(): Promise<string | null> {
     tokenPromise = fetch('/api/chat', { cache: 'no-store' })
       .then((r) => r.json() as Promise<{ enabled: boolean; token?: string }>)
       .then((i) => (i.enabled && i.token ? i.token : null))
+      // Sem chat (ex.: modo remoto hospedado), o token vem no GET /api/office.
+      .then((tk) =>
+        tk ??
+        fetch('/api/office', { cache: 'no-store' })
+          .then((r) => r.json() as Promise<{ token?: string }>)
+          .then((i) => i.token ?? null)
+          .catch(() => null),
+      )
       .catch(() => {
         tokenPromise = null;
         return null;

@@ -7,7 +7,7 @@ import { activityMatches, filterOptions, groupAgents } from './grouping.ts';
 import { trapTabKey, useNow, useRestoreFocus, useStaleLive } from './hooks.ts';
 import { lookupMessage } from './messages.ts';
 import { IconClose, IconList, IconUsers } from './icons.tsx';
-import { Avatar, CommandLine, cx, StaleHint, StateBadge, Tag } from './ui.tsx';
+import { Avatar, cx, StaleHint, StateBadge, Tag } from './ui.tsx';
 
 type Tab = 'agents' | 'activity';
 
@@ -332,14 +332,6 @@ function LiveEmpty() {
       <p className="font-mono text-xs text-brand">&gt; {t('app.empty.tag')}</p>
       <h3 className="mt-2 text-sm font-semibold text-ink-100">{t('app.empty.title')}</h3>
       <p className="mt-1 text-sm text-ink-300">{t('app.empty.body')}</p>
-      <div className="mt-3 space-y-1.5">
-        <p className="text-[11px] text-ink-400">{t('app.empty.checkHooks')}</p>
-        <CommandLine command="npm run hooks:status" />
-        <p className="pt-1 text-[11px] text-ink-400">{t('app.empty.installHooks')}</p>
-        <CommandLine command="npm run hooks:install" />
-        <p className="pt-1 text-[11px] text-ink-400">{t('app.empty.simulate')}</p>
-        <CommandLine command="npm run simulate" />
-      </div>
     </div>
   );
 }

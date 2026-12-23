@@ -154,10 +154,7 @@ export const appMessages: Messages = {
     'app.agents.demoLoading': 'starting simulated agents',
     'app.empty.tag': 'waiting for events',
     'app.empty.title': 'No agents yet',
-    'app.empty.body': 'Start a Claude Code session in a project where hooks are installed. Agents appear here as soon as the first event arrives.',
-    'app.empty.checkHooks': 'Check that the hooks are installed:',
-    'app.empty.installHooks': 'Install them if needed:',
-    'app.empty.simulate': 'Or send simulated events to test the pipeline:',
+    'app.empty.body': 'Agents appear here as soon as the first event arrives.',
     'app.activity.empty': 'No activity yet',
     'app.activity.simulated': 'simulated',
 
@@ -210,9 +207,9 @@ export const appMessages: Messages = {
     'app.camera.followDisabled': 'Select an agent to follow it',
 
     /* offline overlay */
-    'app.offline.service': 'local service',
-    'app.offline.title': 'The local Agent Office service is not reachable',
-    'app.offline.body': 'Live mode shows real Claude Code events received by the local service. Start it from the project folder, then keep this tab open — it reconnects automatically.',
+    'app.offline.service': 'service',
+    'app.offline.title': 'The Agent Office service is not reachable',
+    'app.offline.body': 'Live mode shows real agent activity received from the service. Keep this tab open — it reconnects automatically.',
     'app.offline.retrying': 'connecting…',
     'app.offline.retryIn': 'retrying in {s}s',
     'app.offline.attempts': 'attempt {n}',
@@ -453,10 +450,7 @@ export const appMessages: Messages = {
     'app.agents.demoLoading': 'iniciando agentes simulados',
     'app.empty.tag': 'aguardando eventos',
     'app.empty.title': 'Nenhum agente ainda',
-    'app.empty.body': 'Inicie uma sessão do Claude Code em um projeto com os hooks instalados. Os agentes aparecem aqui assim que o primeiro evento chegar.',
-    'app.empty.checkHooks': 'Verifique se os hooks estão instalados:',
-    'app.empty.installHooks': 'Instale-os se necessário:',
-    'app.empty.simulate': 'Ou envie eventos simulados para testar a integração:',
+    'app.empty.body': 'Os agentes aparecem aqui assim que o primeiro evento chegar.',
     'app.activity.empty': 'Nenhuma atividade ainda',
     'app.activity.simulated': 'simulado',
 
@@ -509,9 +503,9 @@ export const appMessages: Messages = {
     'app.camera.followDisabled': 'Selecione um agente para segui-lo',
 
     /* offline overlay */
-    'app.offline.service': 'serviço local',
-    'app.offline.title': 'O serviço local do Agent Office não está acessível',
-    'app.offline.body': 'O modo ao vivo mostra eventos reais do Claude Code recebidos pelo serviço local. Inicie-o na pasta do projeto e mantenha esta aba aberta — a reconexão é automática.',
+    'app.offline.service': 'serviço',
+    'app.offline.title': 'O serviço do Agent Office não está acessível',
+    'app.offline.body': 'O modo ao vivo mostra a atividade real dos agentes recebida pelo serviço. Mantenha esta aba aberta — a reconexão é automática.',
     'app.offline.retrying': 'conectando…',
     'app.offline.retryIn': 'nova tentativa em {s}s',
     'app.offline.attempts': 'tentativa {n}',

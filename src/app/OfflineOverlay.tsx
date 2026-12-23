@@ -4,9 +4,8 @@ import { useOfficeStore } from '../state/store.ts';
 import { secondsUntil } from './format.ts';
 import { useNow } from './hooks.ts';
 import { IconClose, IconRefresh } from './icons.tsx';
-import { CommandLine } from './ui.tsx';
 
-/** Live mode, service unreachable and nothing to show: explain how to start it. */
+/** Live mode, service unreachable and nothing to show: neutral reconnect notice. */
 export function OfflineOverlay({ onDismiss }: { onDismiss: () => void }) {
   const t = useT();
   const connection = useOfficeStore((s) => s.connection);
@@ -47,9 +46,6 @@ export function OfflineOverlay({ onDismiss }: { onDismiss: () => void }) {
         <p id="offline-body" className="mt-1.5 text-sm text-ink-300">
           {t('app.offline.body')}
         </p>
-        <div className="mt-4">
-          <CommandLine command="npm start" />
-        </div>
         {/* Countdown re-renders every 500ms: deliberately not a live region. */}
         <p className="mt-3 font-mono text-[11px] text-ink-400">
           <span className="text-brand">&gt;</span>{' '}
