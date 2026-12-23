@@ -118,7 +118,9 @@ export function allowedOrigins(port: number, opts: { devMode?: boolean } = {}): 
  * Origin check for /api and /ws. `undefined` (no Origin header) means a local
  * non-browser client such as the hook script, and is allowed. With
  * allowRemote, a same-origin request (Origin matches the Host header) is also allowed;
- * the Host header itself must already have passed isAllowedHost.
+ * the Host header itself must already have passed isAllowedHost. Behind a
+ * TLS-terminating proxy (e.g. Render), the page is served over https while the
+ * service speaks http, so the https variant of the same host is accepted too.
  */
 export function isAllowedOrigin(
   origin: string | undefined,
@@ -128,7 +130,10 @@ export function isAllowedOrigin(
   if (origin === undefined) return true;
   const o = origin.trim().toLowerCase();
   if (allowedOrigins(port, { devMode: opts.devMode }).has(o)) return true;
-  if (opts.allowRemote && opts.hostHeader && o === `http://${opts.hostHeader.trim().toLowerCase()}`) return true;
+  if (opts.allowRemote && opts.hostHeader) {
+    const host = opts.hostHeader.trim().toLowerCase();
+    if (o === `http://${host}` || o === `https://${host}`) return true;
+  }
   return false;
 }
 

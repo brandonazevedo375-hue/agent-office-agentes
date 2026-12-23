@@ -556,6 +556,9 @@ describe('security helpers', () => {
     expect(isAllowedOrigin('https://127.0.0.1:4317', 4317)).toBe(false);
     expect(isAllowedOrigin('http://192.168.1.2:4317', 4317)).toBe(false);
     expect(isAllowedOrigin('http://192.168.1.2:4317', 4317, { allowRemote: true, hostHeader: '192.168.1.2:4317' })).toBe(true);
+    // Proxy com TLS (Render): a pagina e https, o servico e http — mesma origem pelo Host.
+    expect(isAllowedOrigin('https://agent-office-agentes.onrender.com', 10000, { allowRemote: true, hostHeader: 'agent-office-agentes.onrender.com' })).toBe(true);
+    expect(isAllowedOrigin('https://evil.example', 10000, { allowRemote: true, hostHeader: 'agent-office-agentes.onrender.com' })).toBe(false);
     expect(isAllowedOrigin('http://localhost:5173', 4317)).toBe(false);
     expect(isAllowedOrigin('http://localhost:5173', 4317, { devMode: true })).toBe(true);
     expect(isAllowedOrigin('http://127.0.0.1:5173', 4317, { devMode: true })).toBe(true);
