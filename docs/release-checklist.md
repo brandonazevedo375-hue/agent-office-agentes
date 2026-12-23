@@ -4,7 +4,7 @@ Maintainer checklist for publishing Agent Office 3D to GitHub and releasing a ve
 
 ## 0. First publication of the repository
 
-1. Create the repository **`vitormenoli/agent-office-3d`** on GitHub (public, no template, no
+1. Create the repository **`brandonazevedo375-hue/agent-office-agentes`** on GitHub (public, no template, no
    README/license — they already exist here).
 2. Push:
 
@@ -13,7 +13,7 @@ Maintainer checklist for publishing Agent Office 3D to GitHub and releasing a ve
    git add .
    git commit -m "feat: Agent Office 3D v0.1.0"
    git branch -M main
-   git remote add origin https://github.com/vitormenoli/agent-office-3d.git
+   git remote add origin https://github.com/brandonazevedo375-hue/agent-office-agentes.git
    git push -u origin main
    ```
 
@@ -24,7 +24,7 @@ Maintainer checklist for publishing Agent Office 3D to GitHub and releasing a ve
 3. Repository settings:
    - **About**: description "Your AI agents. Your virtual office. — Watch AI coding agents work as
      characters in a 3D office, in real time.", website
-     `https://vitormenoli.github.io/agent-office-3d/`, topics `claude-code`, `ai-agents`,
+     `https://agent-office-agentes.onrender.com/`, topics `claude-code`, `ai-agents`,
      `threejs`, `react-three-fiber`, `3d`, `local-first`, `developer-tools`.
    - **Settings → General → Features**: enable Issues; Discussions optional.
    - **Settings → Code security**: enable **Private vulnerability reporting** (required by
@@ -38,7 +38,7 @@ Maintainer checklist for publishing Agent Office 3D to GitHub and releasing a ve
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 2. Run the **pages** workflow (Actions tab → *pages* → *Run workflow*), or
    push to `main`.
-3. Open <https://vitormenoli.github.io/agent-office-3d/> and verify:
+3. Open <https://agent-office-agentes.onrender.com/> and verify:
    - the landing page loads with no console errors and no external network requests
      (DevTools → Network, filter by domain);
    - **Try Live Demo** opens `#/office?demo=1` and shows **DEMO MODE — SIMULATED DATA**;

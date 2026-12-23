@@ -63,7 +63,7 @@ and `NotebookEdit`. It is **off** by default.
 
 - Demo mode is a simulator that runs entirely in your browser; its data is fake and always labeled
   **"DEMO MODE — SIMULATED DATA"**.
-- The GitHub Pages site (`https://vitormenoli.github.io/agent-office-3d/`) is a static demo-only
+- The GitHub Pages site (`https://agent-office-agentes.onrender.com/`) is a static demo-only
   build. It has no backend, never connects to a local service and contains no analytics. GitHub
   itself, as the host, may keep standard server logs under
   [GitHub's privacy statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).

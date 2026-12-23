@@ -3,7 +3,7 @@
 This guide installs Agent Office 3D and connects it to Claude Code. Windows (PowerShell) comes
 first; macOS and Linux follow. The commands are the same everywhere — only prerequisites differ.
 
-> Just want to look? The [hosted demo](https://vitormenoli.github.io/agent-office-3d/) runs
+> Just want to look? The [hosted demo](https://agent-office-agentes.onrender.com/) runs
 > entirely in your browser and needs no installation.
 
 ## Prerequisites
@@ -39,7 +39,7 @@ claude --version
 2. **Clone and install**:
 
    ```powershell
-   git clone https://github.com/vitormenoli/agent-office-3d.git
+   git clone https://github.com/brandonazevedo375-hue/agent-office-agentes.git
    cd agent-office-3d
    npm install
    ```
@@ -94,7 +94,7 @@ Notes for Windows:
 2. Then:
 
    ```bash
-   git clone https://github.com/vitormenoli/agent-office-3d.git
+   git clone https://github.com/brandonazevedo375-hue/agent-office-agentes.git
    cd agent-office-3d
    npm install
    npm run setup

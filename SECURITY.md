@@ -12,7 +12,7 @@
 **Please do not open a public issue for security problems.**
 
 Report privately through GitHub Security Advisories:
-<https://github.com/vitormenoli/agent-office-3d/security/advisories/new>
+<https://github.com/brandonazevedo375-hue/agent-office-agentes/security/advisories/new>
 (repository → **Security** → **Report a vulnerability**).
 
 Please include:

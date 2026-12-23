@@ -1,6 +1,6 @@
 # Attributions
 
-Agent Office 3D is released under the [MIT License](LICENSE) © 2026 Vitor Menoli.
+Agência de IA is released under the [MIT License](LICENSE).
 This file lists third-party software, fonts and trademarks used by the project, and credits its
 inspirations.
 

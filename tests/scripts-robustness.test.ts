@@ -192,13 +192,13 @@ describe('service CLI (bundled) on a busy port', () => {
     }
   });
 
-  it('says Agent Office is already running when it is', async () => {
+  it('says Agência de IA is already running when it is', async () => {
     const { startServer } = await import('../server/app.ts');
     const running = await startServer({ port: 0, token: TOKEN, staticDir: null, quiet: true });
     try {
       const r = await runNode([outfile, '--port', String(running.port), '--quiet'], cleanEnv({ AGENT_OFFICE_HOME: path.join(tmp, 'h o m e') }));
       expect(r.code).toBe(1);
-      expect(r.stderr).toContain(`Agent Office 3D is already running on port ${running.port}`);
+      expect(r.stderr).toContain(`Agência de IA is already running on port ${running.port}`);
     } finally {
       await running.close();
     }

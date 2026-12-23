@@ -1,5 +1,5 @@
 /**
- * Agent Office 3D — shared protocol.
+ * Agência de IA — shared protocol.
  *
  * This file is the single contract between:
  *   - provider adapters (server/adapters/*) that turn raw provider events

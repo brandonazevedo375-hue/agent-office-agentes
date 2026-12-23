@@ -4,7 +4,7 @@ Ideas for the next versions of Agent Office 3D. **Nothing here has a date or a p
 it is the list we work from, and it changes as people use the project. The same list hangs on
 the **“Próximas versões / Next versions”** board inside the office (left wall, next to the door).
 
-Want something? Open an [issue](https://github.com/vitormenoli/agent-office-3d/issues) — ideas that
+Want something? Open an [issue](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues) — ideas that
 come from the community are credited here with the author's handle.
 
 ## Shipped
@@ -35,7 +35,7 @@ come from the community are credited here with the author's handle.
 
 - [ ] **Floors per folder, rooms per project** — suggested by
   [@vellosuite](https://github.com/vellosuite) in
-  [#9](https://github.com/vitormenoli/agent-office-3d/issues/9). Idea: group agents on floors by
+  [#9](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues/9). Idea: group agents on floors by
   folder through `companies` in `config.json`, and into rooms by project through a config mapping
   (or a hook field). To be built in small PRs, each passing `npm run check`.
 
@@ -48,5 +48,5 @@ come from the community are credited here with the author's handle.
 ## Thanks
 
 - [@vellosuite](https://github.com/vellosuite) — Content-Security-Policy fix for the demo site
-  ([#8](https://github.com/vitormenoli/agent-office-3d/pull/8)) and the floors/rooms idea
-  ([#9](https://github.com/vitormenoli/agent-office-3d/issues/9)).
+  ([#8](https://github.com/brandonazevedo375-hue/agent-office-agentes/pull/8)) and the floors/rooms idea
+  ([#9](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues/9)).

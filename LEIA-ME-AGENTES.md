@@ -1,4 +1,4 @@
-# Escritorio de Agentes - como ligar
+# Agência de IA — como ligar
 
 ## 1. Instalar (uma vez)
 Precisa do Node 20 ou mais novo.

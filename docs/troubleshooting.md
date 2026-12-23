@@ -185,6 +185,6 @@ immediately without doing anything. Unset it to re-enable. To remove the hooks c
 
 ## Still stuck?
 
-Open a [bug report](https://github.com/vitormenoli/agent-office-3d/issues/new?template=bug_report.yml)
+Open a [bug report](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues/new?template=bug_report.yml)
 with your OS, shell, Node.js and Claude Code versions and the output of `npm run hooks:status`.
 **Never paste your token, prompts or private code.**

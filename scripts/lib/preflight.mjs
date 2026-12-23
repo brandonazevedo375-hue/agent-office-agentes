@@ -36,7 +36,7 @@ export function checkPort(port, host = '127.0.0.1') {
 }
 
 /**
- * Ask whatever listens at `baseUrl` whether it is Agent Office 3D.
+ * Ask whatever listens at `baseUrl` whether it is Agência de IA.
  * @returns {Promise<{ kind: 'agent-office', body: Record<string, unknown> } | { kind: 'other', status?: number } | { kind: 'none' }>}
  *   'none' = nothing answered (connection refused / timeout);
  *   'other' = something answered, but not our /api/health.
@@ -52,7 +52,7 @@ export async function probeAgentOffice(baseUrl, timeoutMs = 1000) {
   }
   try {
     const body = res.ok ? await res.json() : null;
-    if (body && typeof body === 'object' && body.name === 'agent-office-3d') return { kind: 'agent-office', body };
+    if (body && typeof body === 'object' && body.name === 'Agência de IA') return { kind: 'agent-office', body };
   } catch {
     // not JSON -> not us
   }
@@ -62,8 +62,8 @@ export async function probeAgentOffice(baseUrl, timeoutMs = 1000) {
 /** Friendly multi-line explanation for a port taken by another program. */
 export function portBusyMessage(port, { configFile } = {}) {
   return [
-    `Port ${port} is already in use by another program (it is not Agent Office 3D).`,
-    'Close that program, or move Agent Office 3D to a free port:',
+    `Port ${port} is already in use by another program (it is not Agência de IA).`,
+    'Close that program, or move Agência de IA to a free port:',
     configFile
       ? `  - permanently: edit "port" in ${configFile} (the service, the hooks and "npm run dev" all read it)`
       : '  - permanently: edit "port" in ~/.agent-office-3d/config.json',

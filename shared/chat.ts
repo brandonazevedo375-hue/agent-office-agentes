@@ -34,7 +34,7 @@ export interface ChatInfo {
   enabled: boolean;
   /** Present only when enabled. Random per service run; required by POST /api/chat/:key. */
   token?: string;
-  /** Why chat is off: 'disabled' (config) or 'remote' (--allow-remote never allows chat). */
+  /** Why chat is off: 'disabled' (config). 'remote' e legado e nao e mais retornado. */
   reason?: 'disabled' | 'remote';
 }
 

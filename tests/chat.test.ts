@@ -78,12 +78,14 @@ afterAll(async () => {
 });
 
 describe('agent chat endpoint', () => {
-  it('is off by default and never on with --allow-remote', async () => {
+  it('is off by default and on with --allow-remote when enabled', async () => {
     const off = await startServer({ port: 0, token: TOKEN, staticDir: null, quiet: true });
-    const remote = await startServer({ port: 0, token: TOKEN, staticDir: null, quiet: true, chat: true, allowRemote: true });
+    const remote = await startServer({ port: 0, token: TOKEN, staticDir: null, quiet: true, chat: true, allowRemote: true, allowedHosts: ['office.lan'] });
     try {
       expect((await rawRequest(off.port, { path: '/api/chat' })).json()).toEqual({ enabled: false, reason: 'disabled' });
-      expect((await rawRequest(remote.port, { path: '/api/chat' })).json()).toEqual({ enabled: false, reason: 'remote' });
+      const remoteInfo = (await rawRequest(remote.port, { path: '/api/chat', headers: { host: 'office.lan' } })).json<ChatInfo>();
+      expect(remoteInfo.enabled).toBe(true);
+      expect(remoteInfo.token).toMatch(/^[0-9a-f]{48}$/);
       const r = await rawRequest(off.port, {
         method: 'POST',
         path: '/api/chat/x',
@@ -92,7 +94,7 @@ describe('agent chat endpoint', () => {
       });
       expect(r.status).toBe(403);
       expect(off.chatEnabled).toBe(false);
-      expect(remote.chatEnabled).toBe(false);
+      expect(remote.chatEnabled).toBe(true);
     } finally {
       await off.close();
       await remote.close();

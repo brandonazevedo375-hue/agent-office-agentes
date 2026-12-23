@@ -1,5 +1,5 @@
 /**
- * Agent Office 3D local service: node:http + ws, no framework.
+ * Agencia de IA service: node:http + ws, no framework.
  *
  *   GET  /api/health             liveness + metadata
  *   GET  /api/state              current OfficeSnapshot
@@ -77,8 +77,9 @@ export interface StartServerOptions {
   /** Extra adapters (override/augment the built-in registry; used by tests and future plugins). */
   adapters?: ProviderAdapter[];
   /**
-   * Agent chat (POST /api/chat/:key). Off by default ("chat": true in config.json). Never
-   * available with allowRemote: only this machine may make an agent answer.
+   * Agent chat (POST /api/chat/:key). Off by default ("chat": true in config.json, ou
+   * quando ha dataDir). Vale tambem com allowRemote: as protecoes de host, origem e
+   * token sao as mesmas nos dois modos.
    */
   chat?: boolean;
   /** Extra / replacement chat adapters (tests). */
@@ -104,7 +105,7 @@ export interface RunningServer {
   url: string;
   close(): Promise<void>;
   engine: OfficeEngine;
-  /** Agent chat is on (config "chat": true and loopback only). */
+  /** Agent chat is on (config "chat": true ou dataDir presente). */
   chatEnabled: boolean;
 }
 
@@ -168,7 +169,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
   const hostCheck = { allowRemote, allowedHosts, devMode };
   if (!allowRemote && !isLoopbackBindHost(host)) {
     throw new Error(
-      `Refusing to listen on "${host}": Agent Office 3D only binds to loopback (127.0.0.1) by default. ` +
+      `Refusing to listen on "${host}": Agência de IA only binds to loopback (127.0.0.1) by default. ` +
         'Pass --allow-remote if you really want to expose it on your network.',
     );
   }
@@ -201,7 +202,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
   let boundPort = requestedPort;
 
   /* ------------------------------- chat state ------------------------------ */
-  const chatEnabled = (Boolean(opts.chat) || Boolean(opts.dataDir)) && !allowRemote;
+  const chatEnabled = Boolean(opts.chat) || Boolean(opts.dataDir);
   // A fresh token per run: the page fetches it from GET /api/chat (same-origin only, no CORS).
   const chatToken = crypto.randomBytes(24).toString('hex');
   const chatAdapter = createChatRegistry(opts.chatAdapters);
@@ -289,7 +290,7 @@ export async function startServer(opts: StartServerOptions): Promise<RunningServ
 
   function chatInfo(): ChatInfo {
     if (chatEnabled) return { enabled: true, token: chatToken };
-    return { enabled: false, reason: allowRemote && opts.chat ? 'remote' : 'disabled' };
+    return { enabled: false, reason: 'disabled' };
   }
 
   async function handleChat(req: IncomingMessage, res: ServerResponse, agentKey: string): Promise<void> {

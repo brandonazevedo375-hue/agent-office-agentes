@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Agent Office 3D — remove everything it installed (npm run uninstall).
+// Agência de IA — remove everything it installed (npm run uninstall).
 //
 //   npm run uninstall -- [--yes] [--purge-data]
 //
-// 1. Removes every Agent Office 3D hook (recorded installations + user settings),
+// 1. Removes every Agência de IA hook (recorded installations + user settings),
 //    backing up each settings file first.
 // 2. Removes the copied hook script.
 // 3. Optionally deletes the data folder (~/.agent-office-3d): asks (default No),
@@ -89,12 +89,12 @@ async function main(argv) {
   }
 
   step(3, 3, 'Remove the app itself');
-  hint('Agent Office 3D installs nothing globally. To remove it completely:');
+  hint('Agência de IA installs nothing globally. To remove it completely:');
   hint('1. Stop the service if it is running (Ctrl+C in its terminal).');
   hint(`2. Delete this folder: ${ROOT}`);
   hint(process.platform === 'win32' ? `   PowerShell: Remove-Item -Recurse -Force "${ROOT}"` : `   rm -rf "${ROOT}"`);
   log();
-  ok(c.bold(hooksLeft ? 'Finished with warnings.' : 'Agent Office 3D was removed from Claude Code.'));
+  ok(c.bold(hooksLeft ? 'Finished with warnings.' : 'Agência de IA was removed from Claude Code.'));
   log();
   return hooksLeft ? 1 : 0;
 }

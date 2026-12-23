@@ -33,7 +33,7 @@ Requirements: Node.js 22.22.2+ or 24.15+ for development (the tests use vitest 5
 CI uses 22 and 24), Git. Running the app alone needs Node.js >= 20.19.
 
 ```bash
-git clone https://github.com/vitormenoli/agent-office-3d.git
+git clone https://github.com/brandonazevedo375-hue/agent-office-agentes.git
 cd agent-office-3d
 npm install
 npm run dev        # service (auto-restart) + Vite (hot reload) on http://127.0.0.1:5173
@@ -81,7 +81,7 @@ Read [docs/adapters.md](docs/adapters.md). In short: implement `ProviderAdapter`
 `server/adapters/<provider>/`, register it in `server/adapters/index.ts`, map only to documented
 `NormalizedEvent` kinds, add a fixture with **anonymized** real payloads and tests in `tests/`, and
 document installation and the exact fields sent. Open an
-[adapter request](https://github.com/vitormenoli/agent-office-3d/issues/new?template=adapter_request.yml)
+[adapter request](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues/new?template=adapter_request.yml)
 first so we can discuss the event mapping.
 
 ### Translations
@@ -105,7 +105,7 @@ respect the `quality` setting and `prefers-reduced-motion`, and never load remot
 
 ## Reporting bugs
 
-Use the [bug report template](https://github.com/vitormenoli/agent-office-3d/issues/new?template=bug_report.yml).
+Use the [bug report template](https://github.com/brandonazevedo375-hue/agent-office-agentes/issues/new?template=bug_report.yml).
 Include `npm run hooks:status` output, OS, shell, Node and Claude Code versions.
 **Never paste your token, prompts or private code.**
 

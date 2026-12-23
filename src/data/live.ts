@@ -1,5 +1,5 @@
 /**
- * Live data source: a resilient WebSocket client for the local Agent Office service.
+ * Live data source: a resilient WebSocket client for the local Agência de IA service.
  *
  *  - On open: status "open", attempts reset. The server immediately sends "hello" with a full snapshot.
  *  - Heartbeat: {"type":"ping"} every 15s; if nothing at all is received for 40s the socket is

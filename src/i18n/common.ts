@@ -10,7 +10,7 @@ export const commonMessages: Messages = {
     'state.error': 'Error',
     'state.disconnected': 'Disconnected',
     'state.unknown': 'Unknown',
-    'brand.name': 'Agent Office 3D',
+    'brand.name': 'Agência de IA',
     'brand.slogan': 'Seus agentes de IA trabalhando para voce.',
   },
   'pt-BR': {
@@ -21,7 +21,7 @@ export const commonMessages: Messages = {
     'state.error': 'Erro',
     'state.disconnected': 'Desconectado',
     'state.unknown': 'Desconhecido',
-    'brand.name': 'Agent Office 3D',
+    'brand.name': 'Agência de IA',
     'brand.slogan': 'Seus agentes de IA trabalhando para voce.',
   },
 };

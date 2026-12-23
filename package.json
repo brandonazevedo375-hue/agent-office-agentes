@@ -1,28 +1,24 @@
 {
-  "name": "agent-office-3d",
+  "name": "agencia-de-ia",
   "version": "0.2.0",
-  "description": "Your AI agents. Your virtual office. Watch AI coding agents (Claude Code and more) work as characters in a 3D office, in real time.",
-  "author": "Vitor Menoli (https://vitormenoli.com/)",
+  "description": "Seus agentes de IA. Seu escritório virtual. Oito agentes de IA trabalhando em um escritório 3D, em tempo real.",
   "license": "MIT",
   "type": "module",
   "private": true,
-  "homepage": "https://vitormenoli.github.io/agent-office-3d/",
+  "homepage": "https://agent-office-agentes.onrender.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/vitormenoli/agent-office-3d.git"
+    "url": "git+https://github.com/brandonazevedo375-hue/agent-office-agentes.git"
   },
   "bugs": {
-    "url": "https://github.com/vitormenoli/agent-office-3d/issues"
+    "url": "https://github.com/brandonazevedo375-hue/agent-office-agentes/issues"
   },
   "keywords": [
-    "claude-code",
     "ai-agents",
     "threejs",
     "react-three-fiber",
     "3d",
     "office",
-    "hooks",
-    "monitoring",
     "local-first"
   ],
   "engines": {
