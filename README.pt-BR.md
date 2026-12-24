@@ -24,12 +24,12 @@ função, gerando leads, textos, propostas e relatórios como rascunhos para voc
 
 ## O que é
 
-A **Agência de IA** é um escritório virtual 3D com uma equipe de 12 agentes de IA.
+A **Agência de IA** é um escritório virtual 3D com uma equipe de 13 agentes de IA.
 Você acompanha cada agente sentado na sua mesa, trabalhando de verdade: o bonequinho
 muda de estado porque o ciclo do agente rodou — nada é animação fingida. Sem chave de
 IA configurada, os agentes ficam parados de verdade.
 
-## Os 12 agentes
+## Os 13 agentes
 
 Organizados como uma agência de verdade: o Diretor coordena, e os especialistas
 trabalham em esteira — Estratégia, Criação e Operação.
@@ -48,6 +48,7 @@ trabalham em esteira — Estratégia, Criação e Operação.
 | Gestor de tráfego | Planos de campanha (ângulos, públicos, orçamento) |
 | Comercial | Propostas, fechamento e follow-ups |
 | Cara da TI | Diagnóstico técnico da operação |
+| Tesoureiro | Controlador de gastos: audita o quadro contra repetição, ciclo sem entrega e item parado |
 
 Cada agente tem missão e ferramentas próprias (busca na web, leitura de páginas e um
 quadro de trabalho salvo em disco) e pode passar tarefas para os colegas. Nomes e
@@ -71,7 +72,7 @@ npm start
 
 Abra no navegador: <http://127.0.0.1:4317/#/office>
 
-Os 12 agentes aparecem nas mesas, ociosos, esperando a configuração da IA.
+Os 13 agentes aparecem nas mesas, ociosos, esperando a configuração da IA.
 
 ## Configurar a IA
 

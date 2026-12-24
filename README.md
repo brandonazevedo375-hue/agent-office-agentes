@@ -24,12 +24,12 @@ producing leads, copy, proposals and reports as drafts for you to approve.
 
 ## What it is
 
-**Agência de IA** ("AI Agency") is a virtual 3D office with a team of 12 AI agents.
+**Agência de IA** ("AI Agency") is a virtual 3D office with a team of 13 AI agents.
 You watch each agent at its desk, really working: the character changes state because
 the agent's cycle actually ran — nothing is a fake animation. With no AI key
 configured, the agents stay truly stopped.
 
-## The 12 agents
+## The 13 agents
 
 Organized like a real agency: the Director coordinates, and the specialists
 work in a pipeline — Strategy, Creation and Operations.
@@ -48,6 +48,7 @@ work in a pipeline — Strategy, Creation and Operations.
 | Gestor de tráfego | Campaign plans (angles, audiences, budget) |
 | Comercial | Proposals, closing and follow-ups |
 | Cara da TI | Technical diagnosis of the operation |
+| Tesoureiro | Spend controller: audits the board for repeats, idle cycles and stalled items |
 
 Each agent has its own mission and tools (web search, page reading and a work board
 persisted on disk) and can hand tasks to colleagues. Names and instructions can be
@@ -71,7 +72,7 @@ npm start
 
 Open in the browser: <http://127.0.0.1:4317/#/office>
 
-The 12 agents show up at their desks, idle, waiting for the AI configuration.
+The 13 agents show up at their desks, idle, waiting for the AI configuration.
 
 ## Configuring the AI
 

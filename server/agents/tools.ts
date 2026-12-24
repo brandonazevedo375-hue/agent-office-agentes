@@ -21,6 +21,17 @@ export interface BoardItem {
   createdAt: number;
 }
 
+/** Normaliza nome/cidade para comparacao: minusculas, sem acento, sem pontuacao, espacos simples. */
+export function normalizePlace(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export class Board {
   private items: BoardItem[] = [];
   constructor(private readonly file: string) {
@@ -49,6 +60,11 @@ export class Board {
     this.items.push(full);
     this.save();
     return full;
+  }
+  /** Acha um lead ja salvo com o mesmo nome + cidade (comparacao normalizada). */
+  findLead(name: string, city?: string): BoardItem | undefined {
+    const key = `${normalizePlace(name)}|${normalizePlace(city ?? '')}`;
+    return this.items.find((i) => i.kind === 'lead' && `${normalizePlace(i.title)}|${normalizePlace(i.meta?.city ?? '')}` === key);
   }
   setStatus(id: string, status: BoardItem['status']): BoardItem | undefined {
     const it = this.items.find((i) => i.id === id);
@@ -150,6 +166,7 @@ export const TOOL_SPECS: Record<string, LlmToolSpec> = {
         type: 'object',
         properties: {
           name: { type: 'string' },
+          city: { type: 'string', description: 'cidade do negocio (usada para nao salvar o mesmo lead duas vezes)' },
           contact: { type: 'string', description: 'site, @instagram, telefone publico ou email publico' },
           need: { type: 'string', description: 'qual problema/servico ele precisa' },
           evidence: { type: 'string', description: 'o que voce viu que prova essa necessidade' },
@@ -222,12 +239,19 @@ export async function runTool(name: string, rawArgs: string, ctx: ToolContext): 
       case 'read_page':
         return await readPage(s('url'));
       case 'save_lead': {
+        const name = s('name');
+        const city = s('city');
+        const dup = ctx.board.findLead(name, city);
+        if (dup) {
+          const dupCity = dup.meta?.city || city;
+          return `Lead NAO salvo: ja registrado: ${dup.title}${dupCity ? ` (${dupCity})` : ''} — nao pesquise nem salve de novo esse negocio.`;
+        }
         const it = ctx.board.add({
           kind: 'lead',
           agentId: ctx.agentId,
-          title: s('name'),
+          title: name,
           body: `Necessidade: ${s('need')}\nEvidencia: ${s('evidence')}`,
-          meta: { contact: s('contact') },
+          meta: { contact: s('contact'), ...(city ? { city } : {}) },
         });
         return `Lead salvo (id ${it.id}).`;
       }

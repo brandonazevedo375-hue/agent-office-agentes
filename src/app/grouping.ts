@@ -39,6 +39,7 @@ const COMPANY_ORDER = [
   'trafego',
   'propostas',
   'ti',
+  'tesoureiro',
 ];
 
 function companyRank(sessionId: string): number {

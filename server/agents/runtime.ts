@@ -11,6 +11,7 @@ import path from 'node:path';
 import type { OfficeEngine } from '../../shared/engine.ts';
 import type { NormalizedEvent, NormalizedEventKind } from '../../shared/protocol.ts';
 import { chatCompletion, LlmError, type LlmConfig, type LlmMessage } from './llm.ts';
+import { DailyTokenBudget, dailyTokenCapFromEnv, type BudgetStatus } from './budget.ts';
 import { DEFAULT_ROSTER, systemPromptFor, type AgentDef } from './roster.ts';
 import { Board, runTool, TOOL_SPECS } from './tools.ts';
 
@@ -45,8 +46,13 @@ export interface AgentStatus {
   lastSummary?: string;
 }
 
+/** Resumo honesto exibido quando a trava diaria de tokens esta ativa. */
+const BUDGET_SUMMARY = 'Orcamento diario de tokens atingido (orcamento_diario): novos ciclos e tarefas pausados ate amanha.';
+
 export class AgentRuntime {
   readonly board: Board;
+  /** Trava diaria de tokens (env AI_DAILY_TOKEN_CAP, padrao 2 milhoes/dia). */
+  readonly budget: DailyTokenBudget;
   private agents = new Map<string, AgentState>();
   private stopped = false;
   /**
@@ -79,6 +85,7 @@ export class AgentRuntime {
 
   constructor(private readonly opts: AgentRuntimeOptions) {
     this.board = new Board(path.join(opts.dataDir, 'board.json'));
+    this.budget = new DailyTokenBudget(path.join(opts.dataDir, 'usage.json'), dailyTokenCapFromEnv());
     for (const def of this.loadRoster()) this.agents.set(def.id, { def, busy: false, queue: [] });
   }
 
@@ -136,6 +143,11 @@ export class AgentRuntime {
     return this.agents.has(id);
   }
 
+  /** Estado da trava diaria de tokens (dia, usado, teto, estourou?). */
+  budgetStatus(): BudgetStatus {
+    return this.budget.status();
+  }
+
   /**
    * Entrega uma tarefa a um agente (de voce ou de outro agente).
    * A atribuicao coloca o agente para trabalhar o quanto antes (nao espera o
@@ -171,6 +183,11 @@ export class AgentRuntime {
 
   private async drain(st: AgentState): Promise<void> {
     if (st.busy || this.stopped) return;
+    if (this.budget.exceeded()) {
+      // trava diaria: a tarefa fica na fila e o resumo diz o motivo de verdade
+      st.lastSummary = BUDGET_SUMMARY;
+      return;
+    }
     const task = st.queue.shift();
     if (!task) return;
     await this.run(st.def.id, task);
@@ -197,6 +214,7 @@ export class AgentRuntime {
       { role: 'user', content: message },
     ];
     const r = await chatCompletion(llm, msgs, undefined, signal);
+    this.budget.add(r.usage ?? 0);
     return r.content.trim();
   }
 
@@ -233,6 +251,11 @@ export class AgentRuntime {
       st.lastSummary = 'Sem provedor de IA configurado. Coloque a chave em Configuracoes.';
       return;
     }
+    if (this.budget.exceeded()) {
+      // trava diaria de tokens: nao inicia ciclo novo ate o dia seguinte
+      st.lastSummary = BUDGET_SUMMARY;
+      return;
+    }
     // Um agente por vez no escritorio inteiro: quem chega espera a sua vez.
     await this.acquireGate();
     if (this.stopped) {
@@ -252,6 +275,7 @@ export class AgentRuntime {
     try {
       for (let step = 0; step < MAX_STEPS; step++) {
         const reply = await chatCompletion(llm, msgs, specs, st.abort.signal);
+        this.budget.add(reply.usage ?? 0);
         if (!reply.toolCalls.length) {
           summary = reply.content.trim();
           break;

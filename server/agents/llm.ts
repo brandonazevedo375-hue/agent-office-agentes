@@ -36,6 +36,8 @@ export interface LlmToolSpec {
 export interface LlmReply {
   content: string;
   toolCalls: LlmToolCall[];
+  /** Tokens totais reportados pelo provedor (campo usage), quando a resposta traz. */
+  usage?: number;
 }
 
 /** Atalhos de provedores conhecidos (baseUrl + modelo padrao). */
@@ -102,9 +104,20 @@ export async function chatCompletion(
     }
     const json = (await res.json()) as {
       choices?: { message?: { content?: string | null; tool_calls?: LlmToolCall[] } }[];
+      usage?: { total_tokens?: number; prompt_tokens?: number; completion_tokens?: number };
     };
     const msg = json.choices?.[0]?.message;
-    return { content: (msg?.content ?? '').toString(), toolCalls: Array.isArray(msg?.tool_calls) ? msg!.tool_calls! : [] };
+    // Uso de tokens reportado pelo provedor (formato OpenAI): total, ou entrada+saida.
+    // Sem o campo usage, fica undefined e quem chama conta 0.
+    let usage: number | undefined;
+    if (json.usage && typeof json.usage === 'object') {
+      const u = json.usage;
+      usage =
+        typeof u.total_tokens === 'number'
+          ? u.total_tokens
+          : (typeof u.prompt_tokens === 'number' ? u.prompt_tokens : 0) + (typeof u.completion_tokens === 'number' ? u.completion_tokens : 0);
+    }
+    return { content: (msg?.content ?? '').toString(), toolCalls: Array.isArray(msg?.tool_calls) ? msg!.tool_calls! : [], ...(usage !== undefined ? { usage } : {}) };
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', onAbort);

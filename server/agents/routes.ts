@@ -54,6 +54,7 @@ export async function handleOffice(req: IncomingMessage, res: ServerResponse, pa
     json(res, 200, {
       ...(deps.token ? { token: deps.token } : {}),
       ai: publicInfo(dataDir),
+      budget: runtime.budgetStatus(),
       agents: runtime.status(),
       board: {
         total: board.length,
