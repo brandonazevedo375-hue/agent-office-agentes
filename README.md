@@ -6,7 +6,7 @@
 
 **Your AI agents. Your virtual office.**
 
-Eight AI agents working in a 3D office, in real time — each one in its own role,
+Twelve AI agents working in a 3D office, in real time — each one in its own role,
 producing leads, copy, proposals and reports as drafts for you to approve.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-77DD77.svg)](LICENSE)
@@ -24,23 +24,30 @@ producing leads, copy, proposals and reports as drafts for you to approve.
 
 ## What it is
 
-**Agência de IA** ("AI Agency") is a virtual 3D office with a team of 8 AI agents.
+**Agência de IA** ("AI Agency") is a virtual 3D office with a team of 12 AI agents.
 You watch each agent at its desk, really working: the character changes state because
 the agent's cycle actually ran — nothing is a fake animation. With no AI key
 configured, the agents stay truly stopped.
 
-## The 8 agents
+## The 12 agents
+
+Organized like a real agency: the Director coordinates, and the specialists
+work in a pipeline — Strategy, Creation and Operations.
 
 | Agent | Role |
 | --- | --- |
-| Caçador | Finds clients and opportunities |
-| Redator | Writes outreach and copy |
-| Propostas | Builds quotes and proposals |
-| Garimpo | Hunts jobs and freelance gigs |
-| Clipe | Works on video editing |
-| Social | Creates social media content |
-| Follow-up | Tracks leads and replies |
-| Analista | Reports and strategy |
+| Diretor | Coordinates the team and delivers the "ready for approval" report |
+| Espião de mercado | Finds leads of businesses with no website, plus jobs/freelance gigs |
+| Estrategista | Weekly strategy, funnel and priorities |
+| Copywriter | Writes outreach, captions and sales copy |
+| Editor de vídeo | Video editing scripts and packages |
+| Motion designer | Frame-by-frame animation scripts |
+| Designer de carrossel | Complete carousels, slide by slide |
+| Designer de página | Page/site blueprints, ready to build |
+| Social media | Content calendar and packages |
+| Gestor de tráfego | Campaign plans (angles, audiences, budget) |
+| Comercial | Proposals, closing and follow-ups |
+| Cara da TI | Technical diagnosis of the operation |
 
 Each agent has its own mission and tools (web search, page reading and a work board
 persisted on disk) and can hand tasks to colleagues. Names and instructions can be
@@ -64,7 +71,7 @@ npm start
 
 Open in the browser: <http://127.0.0.1:4317/#/office>
 
-The 8 agents show up at their desks, idle, waiting for the AI configuration.
+The 12 agents show up at their desks, idle, waiting for the AI configuration.
 
 ## Configuring the AI
 
@@ -86,9 +93,11 @@ In the Panel you can also:
 
 ## Automatic cycles
 
-With the AI configured, agents run periodic cycles: Caçador 30 min, Redator 20 min,
-Garimpo 45 min, Social 60 min, Follow-up 90 min, Analista 120 min. Propostas and
-Clipe work on demand. Each cycle uses your AI provider quota — adjust the intervals
+With the AI configured, agents run periodic cycles: Espião 30 min, Copywriter
+20 min, Diretor 45 min, Social media 60 min, Páginas 60 min, Tráfego 60 min,
+Motion 90 min, Carrossel 90 min, Estrategista 120 min, TI 120 min. Comercial
+and Editor de vídeo work on demand (or when the Director assigns a task). Each
+cycle uses your AI provider quota — adjust the intervals
 in `agents.json` if your plan is pay-per-use.
 
 ## Running hosted (server)

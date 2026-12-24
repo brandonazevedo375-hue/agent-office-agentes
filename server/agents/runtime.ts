@@ -61,7 +61,7 @@ export class AgentRuntime {
       const ok = raw.filter(
         (a) => a && typeof a.id === 'string' && /^[a-z0-9_-]{1,24}$/.test(a.id) && typeof a.name === 'string' && typeof a.mission === 'string' && Array.isArray(a.tools),
       );
-      if (ok.length) return ok.slice(0, 10).map((a) => ({ ...a, everyMinutes: a.everyMinutes ?? 0, role: a.role ?? '' }));
+      if (ok.length) return ok.slice(0, 24).map((a) => ({ ...a, everyMinutes: a.everyMinutes ?? 0, role: a.role ?? '' }));
     } catch {
       // usa o padrao
     }
@@ -72,7 +72,7 @@ export class AgentRuntime {
     return `agent-${id}`;
   }
 
-  /** Coloca os 8 bonequinhos no escritorio (ociosos) e agenda os ciclos automaticos. */
+  /** Coloca os bonequinhos no escritorio (ociosos) e agenda os ciclos automaticos. */
   start(autoRun: boolean): void {
     for (const st of this.agents.values()) {
       this.emit(st.def, 'session.start', { reason: 'startup' });
