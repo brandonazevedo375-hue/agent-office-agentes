@@ -49,6 +49,33 @@ export class AgentRuntime {
   readonly board: Board;
   private agents = new Map<string, AgentState>();
   private stopped = false;
+  /**
+   * Portao global de execucao: so UM agente trabalha por vez no escritorio
+   * inteiro. Tarefa atribuida (assign_task), pedido direto e ciclo automatico
+   * entram na mesma fila — assim, quando o Diretor distribui para varios
+   * especialistas, eles trabalham em sequencia, sem rajada simultanea
+   * (que estoura o limite de velocidade do provedor de IA).
+   */
+  private gateBusy = false;
+  private gateWaiters: Array<() => void> = [];
+
+  private async acquireGate(): Promise<void> {
+    if (!this.gateBusy && this.gateWaiters.length === 0) {
+      this.gateBusy = true;
+      return;
+    }
+    await new Promise<void>((resolve) => this.gateWaiters.push(resolve));
+  }
+
+  private releaseGate(): void {
+    const next = this.gateWaiters.shift();
+    if (next) {
+      // a vez passa direto para o proximo da fila (o portao continua ocupado)
+      next();
+    } else {
+      this.gateBusy = false;
+    }
+  }
 
   constructor(private readonly opts: AgentRuntimeOptions) {
     this.board = new Board(path.join(opts.dataDir, 'board.json'));
@@ -109,7 +136,13 @@ export class AgentRuntime {
     return this.agents.has(id);
   }
 
-  /** Entrega uma tarefa a um agente (de voce ou de outro agente). */
+  /**
+   * Entrega uma tarefa a um agente (de voce ou de outro agente).
+   * A atribuicao coloca o agente para trabalhar o quanto antes (nao espera o
+   * proximo ciclo automatico dele): se ele esta livre e ninguem esta rodando,
+   * comeca na hora; senao, entra na fila e comeca assim que chegar a vez dele
+   * (um agente por vez no escritorio — ver acquireGate).
+   */
   assign(to: string, task: string, from: string): boolean {
     const st = this.agents.get(to);
     if (!st || to === from) return false;
@@ -200,6 +233,12 @@ export class AgentRuntime {
       st.lastSummary = 'Sem provedor de IA configurado. Coloque a chave em Configuracoes.';
       return;
     }
+    // Um agente por vez no escritorio inteiro: quem chega espera a sua vez.
+    await this.acquireGate();
+    if (this.stopped) {
+      this.releaseGate();
+      return;
+    }
     st.busy = true;
     st.abort = new AbortController();
     const { def } = st;
@@ -248,6 +287,7 @@ export class AgentRuntime {
     } finally {
       st.busy = false;
       st.abort = undefined;
+      this.releaseGate();
     }
   }
 }
