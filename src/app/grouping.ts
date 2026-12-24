@@ -19,6 +19,42 @@ export interface ProjectGroup {
 const byName = (a: AgentSnapshot, b: AgentSnapshot) => a.name.localeCompare(b.name) || a.key.localeCompare(b.key);
 const byCreated = (a: AgentSnapshot, b: AgentSnapshot) => a.createdAt - b.createdAt || a.key.localeCompare(b.key);
 
+/**
+ * Ordem da empresa (Agencia de IA): o Diretor primeiro, depois Estrategia,
+ * Criacao e Operacao — a mesma ordem do elenco no servidor
+ * (server/agents/roster.ts). As listas de agentes seguem esta ordem, nao a
+ * alfabetica. Agentes fora da lista (outros provedores) vao para o fim,
+ * ordenados por nome como antes.
+ */
+const COMPANY_ORDER = [
+  'diretor',
+  'cacador',
+  'analista',
+  'redator',
+  'video',
+  'motion',
+  'carrossel',
+  'paginas',
+  'conteudo',
+  'trafego',
+  'propostas',
+  'ti',
+];
+
+function companyRank(sessionId: string): number {
+  const m = /^agent-([a-z0-9_-]+)$/.exec(sessionId);
+  if (!m) return Number.POSITIVE_INFINITY;
+  const i = COMPANY_ORDER.indexOf(m[1]);
+  return i === -1 ? Number.POSITIVE_INFINITY : i;
+}
+
+const byCompany = (a: AgentSnapshot, b: AgentSnapshot) => {
+  const ra = companyRank(a.sessionId);
+  const rb = companyRank(b.sessionId);
+  if (ra !== rb) return ra - rb;
+  return byName(a, b);
+};
+
 export function groupAgents(agents: AgentSnapshot[], filters: Filters): ProjectGroup[] {
   const projects = new Map<string, Map<string, SessionGroup>>();
   for (const a of agents) {
@@ -36,7 +72,7 @@ export function groupAgents(agents: AgentSnapshot[], filters: Filters): ProjectG
     const list = [...sessions.values()];
     for (const s of list) s.subagents.sort(byCreated);
     list.sort((x, y) => {
-      if (x.main && y.main) return byName(x.main, y.main);
+      if (x.main && y.main) return byCompany(x.main, y.main);
       if (x.main) return -1;
       if (y.main) return 1;
       return x.sessionId.localeCompare(y.sessionId);
@@ -72,7 +108,12 @@ export function filterOptions(agents: AgentSnapshot[], filters: Filters): { proj
   return {
     projects: [...projects].sort((a, b) => a.localeCompare(b)).map((p) => ({ value: p, label: p })),
     sessions: [...sessions.entries()]
-      .sort((a, b) => a[1].localeCompare(b[1]))
+      .sort((a, b) => {
+        const ra = companyRank(a[0]);
+        const rb = companyRank(b[0]);
+        if (ra !== rb) return ra - rb;
+        return a[1].localeCompare(b[1]);
+      })
       .map(([value, label]) => ({ value, label })),
   };
 }
