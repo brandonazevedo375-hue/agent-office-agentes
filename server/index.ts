@@ -131,7 +131,7 @@ function banner(running: RunningServer, opts: CliOptions, uiBuilt: boolean): str
   } else {
     lines.push(`  WARNING: listening on ${running.host} (--allow-remote). Other devices on your network can reach it.`);
   }
-  lines.push('  Agentes: 8 agentes prontos no escritorio. Configure a chave de IA na tela do escritorio.');
+  lines.push('  Agentes: 9 agentes prontos no escritorio. Configure a chave de IA na tela do escritorio.');
   if (!uiBuilt) lines.push('  Note: the web UI is not built yet. Run "npm run build" (or use "npm start").');
   if (opts.verbose) lines.push('  Verbose: logging event kinds and counts (never contents).');
   lines.push('  Press Ctrl+C to stop.', '');
