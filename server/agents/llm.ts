@@ -40,7 +40,7 @@ export interface LlmReply {
 
 /** Atalhos de provedores conhecidos (baseUrl + modelo padrao). */
 export const PROVIDER_PRESETS: Record<string, { baseUrl: string; model: string; label: string }> = {
-  gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash', label: 'Google Gemini (AI Studio)' },
+  gemini: { baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'models/gemini-flash-lite-latest', label: 'Google Gemini (AI Studio)' },
   openai: { baseUrl: 'https://api.openai.com/v1', model: 'gpt-4o-mini', label: 'OpenAI' },
   groq: { baseUrl: 'https://api.groq.com/openai/v1', model: 'llama-3.3-70b-versatile', label: 'Groq' },
   openrouter: { baseUrl: 'https://openrouter.ai/api/v1', model: 'meta-llama/llama-3.3-70b-instruct', label: 'OpenRouter' },
